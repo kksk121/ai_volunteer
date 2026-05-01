@@ -1,0 +1,12 @@
+province,year,subjectType,score,countAtScore,cumulativeRank,sourceUrl
+guangdong,2025,物理类,610,690,20500,mock://sample
+guangdong,2025,物理类,605,720,22600,mock://sample
+guangdong,2025,物理类,600,760,24700,mock://sample
+guangdong,2025,物理类,595,790,26800,mock://sample
+guangdong,2025,物理类,590,810,28900,mock://sample
+guangdong,2025,物理类,585,812,28500,mock://sample
+guangdong,2025,物理类,580,840,33000,mock://sample
+guangdong,2025,物理类,575,860,35200,mock://sample
+guangdong,2025,物理类,570,880,37400,mock://sample
+guangdong,2025,物理类,565,900,39800,mock://sample
+

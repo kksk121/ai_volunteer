@@ -1,0 +1,27 @@
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin: 30rpx 0 16rpx;
+}
+.section-title {
+  color: #1f2937;
+  font-size: 32rpx;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.section-desc {
+  margin-top: 6rpx;
+  color: #64748b;
+  font-size: 24rpx;
+  line-height: 1.45;
+}
+.section-action {
+  min-height: 56rpx;
+  line-height: 56rpx;
+  color: #147d96;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+

@@ -1,0 +1,18 @@
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 18rpx 22rpx;
+  color: #7c5b16;
+  background: #fffbeb;
+  border: 1rpx solid #fde68a;
+  border-radius: 18rpx;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+.link {
+  color: #147d96;
+  white-space: nowrap;
+}
+

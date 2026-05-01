@@ -1,0 +1,5 @@
+<view class="loading">
+  <view class="spinner"></view>
+  <view>{{text}}</view>
+</view>
+

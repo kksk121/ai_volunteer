@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="user-card">
+    <view class="avatar">AI</view>
+    <view class="user-main">
+      <view class="page-title">我的</view>
+      <view class="page-desc">本地保存测算记录和参考方案</view>
+      <view class="status-row">
+        <text>未登录模式</text>
+        <text>数据仅保存在本地设备</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">最近测算</view>
+    <block wx:if="{{latestInput}}">
+      <view class="analysis-line">{{latestInput.provinceName || latestInput.province || '广东'}} · {{latestInput.subjectType}} · {{latestInput.score}} 分</view>
+      <view class="analysis-sub">位次：{{latestInput.rank || (latestSummary.rank || '待估算')}} · 风险偏好：{{riskLabel}}</view>
+      <button class="secondary-btn card-btn" bindtap="goRecommend">继续查看推荐</button>
+    </block>
+    <block wx:else>
+      <view class="empty-mini">暂无测算记录</view>
+      <button class="primary-btn card-btn" bindtap="goInput">去测一测</button>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="card-title">我的参考方案</view>
+    <block wx:if="{{schemeCount}}">
+      <view class="scheme-overview">
+        <view><text>{{schemeCount}}</text><text>已添加</text></view>
+        <view><text>{{counts.sprint}}</text><text>冲刺</text></view>
+        <view><text>{{counts.stable}}</text><text>稳妥</text></view>
+        <view><text>{{counts.safe}}</text><text>保底</text></view>
+      </view>
+      <button class="secondary-btn card-btn" bindtap="goScheme">查看参考方案</button>
+    </block>
+    <block wx:else>
+      <view class="empty-mini">还没有保存参考方案</view>
+      <button class="primary-btn card-btn" bindtap="goRecommend">去添加志愿</button>
+    </block>
+  </view>
+
+  <view class="card menu-card">
+    <view class="menu" bindtap="goSchool"><text>数据说明</text><text>mock/sample</text></view>
+    <view class="menu" bindtap="goDisclaimer"><text>隐私政策</text><text>查看</text></view>
+    <view class="menu" bindtap="goDisclaimer"><text>免责声明</text><text>查看</text></view>
+    <view class="menu danger" bindtap="clearLocal"><text>清除本地数据</text><text>清除</text></view>
+  </view>
+</view>
+

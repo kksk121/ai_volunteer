@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "参考方案",
+  "usingComponents": {
+    "risk-tag": "../../components/risk-tag/risk-tag",
+    "empty-state": "../../components/empty-state/empty-state",
+    "disclaimer-box": "../../components/disclaimer-box/disclaimer-box"
+  }
+}
+

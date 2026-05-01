@@ -1,0 +1,80 @@
+.pref-page {
+  padding-bottom: calc(148rpx + env(safe-area-inset-bottom));
+}
+.intro {
+  padding: 10rpx 4rpx 22rpx;
+}
+.block-title {
+  color: #1f2937;
+  font-size: 30rpx;
+  font-weight: 800;
+  margin-bottom: 18rpx;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+.choice {
+  min-height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 22rpx;
+  color: #475569;
+  background: #f8fafc;
+  border: 1rpx solid #e5edf3;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+}
+.choice.active {
+  color: #147d96;
+  background: #eaf7fa;
+  border-color: rgba(20, 125, 150, 0.35);
+  font-weight: 800;
+}
+.compact {
+  margin-top: 18rpx;
+}
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #e5edf3;
+}
+.switch-title {
+  color: #1f2937;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+.switch-desc {
+  margin-top: 6rpx;
+  color: #64748b;
+  font-size: 23rpx;
+}
+.tuition {
+  margin-top: 22rpx;
+}
+.tuition text {
+  display: block;
+  margin-bottom: 12rpx;
+  color: #334155;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+.retry {
+  margin-top: 18rpx;
+}
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 18rpx 24rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: rgba(245, 248, 251, 0.96);
+}
+.bottom-bar button {
+  width: 100%;
+}
+

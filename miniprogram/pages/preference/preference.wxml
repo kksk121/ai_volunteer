@@ -1,0 +1,64 @@
+<view class="page pref-page">
+  <view class="intro">
+    <view class="title">设置填报偏好</view>
+    <view class="subtitle">偏好用于筛选推荐，不会替代招生章程和官方计划。</view>
+  </view>
+
+  <view wx:if="{{error}}" class="error-card">
+    <view>{{error}}</view>
+    <button class="secondary-btn retry" bindtap="submit">重试</button>
+  </view>
+  <loading-state wx:if="{{loading}}" text="正在生成推荐方案" />
+
+  <view wx:if="{{!loading}}" class="card">
+    <view class="block-title">城市偏好</view>
+    <view class="tag-list">
+      <view class="choice {{selectedCitiesMap[item] ? 'active' : ''}}" wx:for="{{cityOptions}}" wx:key="*this" data-value="{{item}}" bindtap="toggleCity">{{item}}</view>
+    </view>
+    <input class="input compact" placeholder="也可输入城市，用逗号分隔" value="{{customCities}}" bindinput="onCustomCities" />
+  </view>
+
+  <view wx:if="{{!loading}}" class="card">
+    <view class="block-title">专业方向</view>
+    <view class="tag-list">
+      <view class="choice {{selectedMajorMap[item] ? 'active' : ''}}" wx:for="{{majorOptions}}" wx:key="*this" data-value="{{item}}" bindtap="toggleMajor">{{item}}</view>
+    </view>
+    <input class="input compact" placeholder="补充专业关键词" value="{{customMajors}}" bindinput="onCustomMajors" />
+  </view>
+
+  <view wx:if="{{!loading}}" class="card">
+    <view class="block-title">学校层级</view>
+    <view class="tag-list">
+      <view class="choice {{selectedLevelMap[item] ? 'active' : ''}}" wx:for="{{levelOptions}}" wx:key="*this" data-value="{{item}}" bindtap="toggleLevel">{{item}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading}}" class="card">
+    <view class="block-title">限制条件</view>
+    <view class="switch-row">
+      <view><view class="switch-title">只看公办</view><view class="switch-desc">优先排除民办院校</view></view>
+      <switch checked="{{form.publicOnly}}" data-key="publicOnly" bindchange="onSwitch" color="#147D96" />
+    </view>
+    <view class="switch-row">
+      <view><view class="switch-title">接受民办</view><view class="switch-desc">关闭后将过滤民办院校</view></view>
+      <switch checked="{{form.acceptPrivate}}" data-key="acceptPrivate" bindchange="onSwitch" color="#147D96" />
+    </view>
+    <view class="switch-row">
+      <view><view class="switch-title">接受中外合作</view><view class="switch-desc">需关注费用和培养方式</view></view>
+      <switch checked="{{form.acceptCooperation}}" data-key="acceptCooperation" bindchange="onSwitch" color="#147D96" />
+    </view>
+    <view class="switch-row">
+      <view><view class="switch-title">服从调剂</view><view class="switch-desc">用于风险提示，不替代正式填报</view></view>
+      <switch checked="{{form.obeyAdjustment}}" data-key="obeyAdjustment" bindchange="onSwitch" color="#147D96" />
+    </view>
+    <view class="tuition">
+      <text>学费上限</text>
+      <input class="input" type="number" value="{{form.maxTuition}}" data-key="maxTuition" bindinput="onInput" />
+    </view>
+  </view>
+
+  <view class="bottom-bar" wx:if="{{!loading}}">
+    <button class="primary-btn" bindtap="submit">生成推荐方案</button>
+  </view>
+</view>
+

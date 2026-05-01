@@ -1,0 +1,44 @@
+.school-hero {
+  padding: 34rpx 30rpx;
+  margin-bottom: 24rpx;
+  background: linear-gradient(135deg, #ffffff, #eaf7fa);
+  border: 1rpx solid #e5edf3;
+  border-radius: 28rpx;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 22rpx;
+}
+.tag-row text {
+  min-height: 42rpx;
+  line-height: 42rpx;
+  padding: 0 14rpx;
+  color: #147d96;
+  background: #eaf7fa;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+.desc {
+  margin-top: 16rpx;
+  color: #475569;
+  line-height: 1.65;
+  font-size: 26rpx;
+}
+.history {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #e5edf3;
+}
+.history view {
+  color: #1f2937;
+  font-size: 27rpx;
+  font-weight: 800;
+}
+.history text {
+  display: block;
+  margin-top: 8rpx;
+  color: #64748b;
+  font-size: 24rpx;
+}
+

@@ -1,0 +1,10 @@
+<view class="grid">
+  <view class="entry" wx:for="{{items}}" wx:key="key" data-item="{{item}}" bindtap="onTap">
+    <view class="icon">{{item.icon}}</view>
+    <view class="text">
+      <view class="name">{{item.title}}</view>
+      <view class="desc">{{item.desc}}</view>
+    </view>
+  </view>
+</view>
+

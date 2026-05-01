@@ -1,0 +1,17 @@
+province,year,batch,subjectType,schoolCode,majorCode,majorGroupCode,majorGroupName,minScore,minRank,avgScore,avgRank,maxScore,planCount,tuition,subjectRequirement,remarks,sourceUrl
+guangdong,2024,本科批,物理类,S1001,M080901,200,岭南示例大学200专业组,612,23500,618,22000,630,32,6850,物理+化学,mock/sample,mock://sample
+guangdong,2023,本科批,物理类,S1001,M080901,200,岭南示例大学200专业组,610,24800,616,23100,628,30,6850,物理+化学,mock/sample,mock://sample
+guangdong,2022,本科批,物理类,S1001,M080901,200,岭南示例大学200专业组,608,26000,614,24400,626,30,6850,物理+化学,mock/sample,mock://sample
+guangdong,2024,本科批,物理类,S1002,M080902,201,南粤科技大学201专业组,606,27500,612,25800,624,36,6850,物理+化学,mock/sample,mock://sample
+guangdong,2023,本科批,物理类,S1002,M080902,201,南粤科技大学201专业组,604,28600,610,26900,622,34,6850,物理+化学,mock/sample,mock://sample
+guangdong,2022,本科批,物理类,S1002,M080902,201,南粤科技大学201专业组,603,30000,608,28200,620,34,6850,物理+化学,mock/sample,mock://sample
+guangdong,2024,本科批,物理类,S1003,M040101,202,珠江师范大学202专业组,580,39000,586,37000,598,28,6060,不限,mock/sample,mock://sample
+guangdong,2023,本科批,物理类,S1003,M040101,202,珠江师范大学202专业组,578,40500,584,38200,596,28,6060,不限,mock/sample,mock://sample
+guangdong,2022,本科批,物理类,S1003,M040101,202,珠江师范大学202专业组,576,42000,582,39800,594,26,6060,不限,mock/sample,mock://sample
+guangdong,2024,本科批,物理类,S1004,M080601,203,湾区工业大学203专业组,570,45000,576,43000,588,28,6850,物理+化学,mock/sample,mock://sample
+guangdong,2023,本科批,物理类,S1004,M080601,203,湾区工业大学203专业组,568,46800,574,44500,586,26,6850,物理+化学,mock/sample,mock://sample
+guangdong,2022,本科批,物理类,S1004,M080601,203,湾区工业大学203专业组,566,48600,572,46200,584,26,6850,物理+化学,mock/sample,mock://sample
+guangdong,2024,本科批,物理类,S1005,M100201,204,华南健康医学院204专业组,592,32500,598,30500,610,22,7660,物理+化学,mock/sample,mock://sample
+guangdong,2023,本科批,物理类,S1005,M100201,204,华南健康医学院204专业组,590,34000,596,32000,608,22,7660,物理+化学,mock/sample,mock://sample
+guangdong,2022,本科批,物理类,S1005,M100201,204,华南健康医学院204专业组,588,35600,594,33500,606,20,7660,物理+化学,mock/sample,mock://sample
+

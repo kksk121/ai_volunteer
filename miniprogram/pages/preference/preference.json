@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "偏好设置",
+  "usingComponents": {
+    "loading-state": "../../components/loading-state/loading-state"
+  }
+}
+

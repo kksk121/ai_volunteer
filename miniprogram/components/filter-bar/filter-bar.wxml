@@ -1,0 +1,5 @@
+<view class="filter">
+  <input class="search" placeholder="城市、专业、学校层级" value="{{keyword}}" bindinput="onKeyword" />
+  <view class="sort" bindtap="onSort">{{sortLabel}}</view>
+</view>
+

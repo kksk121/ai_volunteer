@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "成绩录入",
+  "usingComponents": {
+    "form-item": "../../components/form-item/form-item"
+  }
+}
+

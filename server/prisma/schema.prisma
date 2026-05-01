@@ -1,0 +1,164 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Province {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  examMode  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ScoreSegment {
+  id             String   @id @default(cuid())
+  province       String
+  year           Int
+  subjectType    String
+  score          Int
+  countAtScore   Int
+  cumulativeRank Int
+  sourceUrl      String?
+  createdAt      DateTime @default(now())
+
+  @@unique([province, year, subjectType, score])
+  @@index([province, year, subjectType])
+}
+
+model BatchLine {
+  id          String   @id @default(cuid())
+  province    String
+  year        Int
+  subjectType String
+  batch       String
+  controlLine Int
+  sourceUrl   String?
+  createdAt   DateTime @default(now())
+
+  @@unique([province, year, subjectType, batch])
+}
+
+model School {
+  id              String   @id @default(cuid())
+  schoolCode      String   @unique
+  name            String
+  province        String
+  city            String
+  type            String?
+  level           String?
+  ownership       String
+  tags            String?
+  officialWebsite String?
+  description     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  histories AdmissionHistory[]
+  plans     AdmissionPlan[]
+}
+
+model Major {
+  id          String   @id @default(cuid())
+  majorCode   String   @unique
+  name        String
+  category    String?
+  discipline  String?
+  degree      String?
+  duration    String?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  histories AdmissionHistory[]
+  plans     AdmissionPlan[]
+}
+
+model AdmissionHistory {
+  id                 String   @id @default(cuid())
+  province           String
+  year               Int
+  batch              String
+  subjectType        String
+  schoolId           String
+  majorId            String
+  majorGroupCode     String   @default("")
+  majorGroupName     String?
+  minScore           Int?
+  minRank            Int
+  avgScore           Int?
+  avgRank            Int?
+  maxScore           Int?
+  planCount          Int
+  tuition            Int?
+  subjectRequirement String?
+  remarks            String?
+  sourceUrl          String?
+  createdAt          DateTime @default(now())
+
+  school School @relation(fields: [schoolId], references: [id])
+  major  Major  @relation(fields: [majorId], references: [id])
+
+  @@unique([province, year, batch, subjectType, schoolId, majorId, majorGroupCode])
+  @@index([province, year, batch, subjectType])
+}
+
+model AdmissionPlan {
+  id                 String   @id @default(cuid())
+  province           String
+  year               Int
+  batch              String
+  subjectType        String
+  schoolId           String
+  majorId            String
+  majorGroupCode     String   @default("")
+  majorName          String
+  planCount          Int
+  subjectRequirement String?
+  tuition            Int?
+  duration           String?
+  campus             String?
+  remarks            String?
+  sourceUrl          String?
+  createdAt          DateTime @default(now())
+
+  school School @relation(fields: [schoolId], references: [id])
+  major  Major  @relation(fields: [majorId], references: [id])
+
+  @@unique([province, year, batch, subjectType, schoolId, majorId, majorGroupCode])
+  @@index([province, year, batch, subjectType])
+}
+
+model VolunteerScheme {
+  id             String   @id @default(cuid())
+  userId         String
+  title          String
+  province       String?
+  year           Int?
+  subjectType    String?
+  score          Int?
+  rank           Int?
+  riskPreference String?
+  itemsJson      String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model UserProfile {
+  id              String   @id @default(cuid())
+  openid          String   @unique
+  province        String?
+  subjectType     String?
+  score           Int?
+  rank            Int?
+  preferencesJson String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

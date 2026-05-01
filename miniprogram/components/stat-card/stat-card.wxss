@@ -1,0 +1,25 @@
+.stat {
+  min-height: 156rpx;
+  padding: 22rpx 18rpx;
+  background: #ffffff;
+  border: 1rpx solid #e5edf3;
+  border-radius: 18rpx;
+}
+.value {
+  color: #147d96;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+.label {
+  margin-top: 6rpx;
+  color: #1f2937;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+.desc {
+  margin-top: 6rpx;
+  color: #64748b;
+  font-size: 22rpx;
+  line-height: 1.35;
+}
+

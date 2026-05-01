@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="card search-card">
+    <input class="input" placeholder="搜索学校名称、城市或层级" value="{{keyword}}" bindinput="onKeyword" confirm-type="search" bindconfirm="load" />
+    <button class="primary-btn search-btn" bindtap="load">搜索</button>
+  </view>
+
+  <loading-state wx:if="{{loading}}" text="正在加载学校数据" />
+  <view wx:elif="{{error}}" class="error-card">
+    <view>{{error}}</view>
+    <button class="secondary-btn retry" bindtap="load">重新加载</button>
+  </view>
+  <block wx:elif="{{items.length}}">
+    <view class="school-card" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="viewDetail">
+      <view class="name">{{item.name}}</view>
+      <view class="meta">{{item.city}} · {{item.level || '层级待补充'}} · {{item.ownership}}</view>
+      <view class="tags">
+        <text wx:for="{{item.tagList}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="desc">{{item.description}}</view>
+    </view>
+  </block>
+  <empty-state wx:else icon="🔍" title="暂无学校" text="可更换关键词或先导入更多数据" />
+  <view class="light-note">当前为示例数据，正式上线需接入官方或授权数据源。</view>
+</view>

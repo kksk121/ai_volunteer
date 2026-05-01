@@ -1,0 +1,12 @@
+schoolCode,name,province,city,type,level,ownership,tags,officialWebsite,description
+S1001,岭南示例大学,广东,广州,综合,双一流,公办,"综合,理工",https://example.edu.cn,mock/sample 示例院校
+S1002,南粤科技大学,广东,深圳,理工,211,公办,"理工,计算机",https://example.edu.cn,mock/sample 示例院校
+S1003,珠江师范大学,广东,广州,师范,公办本科,公办,"师范,文理",https://example.edu.cn,mock/sample 示例院校
+S1004,湾区工业大学,广东,佛山,理工,普通本科,公办,"工科,制造",https://example.edu.cn,mock/sample 示例院校
+S1005,华南健康医学院,广东,广州,医药,普通本科,公办,医学,https://example.edu.cn,mock/sample 示例院校
+S1006,东江财经大学,广东,惠州,财经,公办本科,公办,"财经,管理",https://example.edu.cn,mock/sample 示例院校
+S1007,西湖数字学院,浙江,杭州,理工,普通本科,民办,数字技术,https://example.edu.cn,mock/sample 示例院校
+S1008,鹏城职业技术大学,广东,深圳,应用型,普通本科,公办,应用型,https://example.edu.cn,mock/sample 示例院校
+S1009,海丝外语大学,福建,厦门,语言,普通本科,公办,"语言,经贸",https://example.edu.cn,mock/sample 示例院校
+S1010,大湾区联合学院,广东,珠海,综合,普通本科,民办,中外合作,https://example.edu.cn,mock/sample 示例院校
+

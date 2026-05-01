@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "测算报告",
+  "usingComponents": {
+    "risk-tag": "../../components/risk-tag/risk-tag",
+    "disclaimer-box": "../../components/disclaimer-box/disclaimer-box",
+    "empty-state": "../../components/empty-state/empty-state"
+  }
+}
+

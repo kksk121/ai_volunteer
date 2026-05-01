@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "查专业",
+  "usingComponents": {
+    "loading-state": "../../components/loading-state/loading-state",
+    "empty-state": "../../components/empty-state/empty-state"
+  }
+}
+

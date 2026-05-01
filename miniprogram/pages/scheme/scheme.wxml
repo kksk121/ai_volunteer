@@ -1,0 +1,59 @@
+<view class="page">
+  <block wx:if="{{items.length}}">
+    <view class="card">
+      <view class="card-title">参考方案风险摘要</view>
+      <view class="scheme-total">已添加 {{items.length}} 个志愿项</view>
+      <view class="risk-summary">
+        <view><text>{{counts.sprint}}</text><text>冲刺</text></view>
+        <view><text>{{counts.stable}}</text><text>稳妥</text></view>
+        <view><text>{{counts.safe}}</text><text>保底</text></view>
+      </view>
+      <view class="warning" wx:for="{{warnings}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="scheme-list">
+      <view class="scheme-item" wx:for="{{items}}" wx:key="key">
+        <view class="index">{{index + 1}}</view>
+        <view class="body">
+          <view class="top">
+            <view class="school">{{item.schoolName}}</view>
+            <risk-tag type="{{item.riskType}}" label="{{item.riskLabel}}" />
+          </view>
+          <view class="major">{{item.majorName}} · {{item.city}} · 预测概率 {{item.probability}}%</view>
+          <view class="ops">
+            <text data-index="{{index}}" bindtap="moveUp">上移</text>
+            <text data-index="{{index}}" bindtap="moveDown">下移</text>
+            <text data-index="{{index}}" bindtap="removeItem" class="danger">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button class="primary-btn" bindtap="save">保存参考方案</button>
+      <button class="secondary-btn" bindtap="goRecommend">继续添加</button>
+      <button class="ghost-btn" bindtap="clearScheme">清空方案</button>
+      <button class="ghost-btn" bindtap="exportImage">导出图片（开发中）</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="empty-card">
+      <view class="empty-icon">📋</view>
+      <view class="empty-title">还没有添加志愿</view>
+      <view class="empty-desc">去推荐页选择适合你的学校和专业，组成冲稳保参考方案。</view>
+      <button class="primary-btn" bindtap="goRecommend">去添加志愿</button>
+      <button class="secondary-btn" bindtap="viewSample">查看示例推荐</button>
+    </view>
+
+    <view class="card">
+      <view class="card-title">如何组成参考方案</view>
+      <view class="guide-item"><text class="tag-s">冲刺</text><text>少量选择，有机会但波动较大。</text></view>
+      <view class="guide-item"><text class="tag-m">稳妥</text><text>重点配置，匹配度较高。</text></view>
+      <view class="guide-item"><text class="tag-b">保底</text><text>必须保留，降低滑档风险。</text></view>
+    </view>
+  </block>
+
+  <disclaimer-box />
+</view>
+

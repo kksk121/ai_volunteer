@@ -1,0 +1,131 @@
+.card {
+  background: #ffffff;
+  border: 1rpx solid #e5edf3;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 10rpx 30rpx rgba(21, 56, 80, 0.07);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18rpx;
+}
+.main {
+  min-width: 0;
+}
+.school {
+  color: #123c52;
+  font-size: 32rpx;
+  font-weight: 900;
+  line-height: 1.35;
+}
+.major {
+  margin-top: 8rpx;
+  color: #64748b;
+  font-size: 25rpx;
+  line-height: 1.4;
+}
+.prob {
+  flex-shrink: 0;
+  min-width: 108rpx;
+  text-align: right;
+}
+.prob-num {
+  color: #147d96;
+  font-size: 42rpx;
+  line-height: 1;
+  font-weight: 900;
+}
+.prob-text {
+  margin-top: 6rpx;
+  color: #94a3b8;
+  font-size: 21rpx;
+}
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10rpx;
+  margin: 18rpx 0;
+}
+.meta-pill {
+  min-height: 40rpx;
+  line-height: 40rpx;
+  padding: 0 14rpx;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+.rank-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12rpx;
+  margin: 18rpx 0;
+  padding: 18rpx;
+  background: #f8fafc;
+  border-radius: 18rpx;
+}
+.num {
+  color: #1f2937;
+  font-size: 26rpx;
+  font-weight: 900;
+  word-break: break-all;
+}
+.label {
+  margin-top: 4rpx;
+  color: #64748b;
+  font-size: 21rpx;
+}
+.summary {
+  color: #334155;
+  font-size: 25rpx;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.warning {
+  margin-top: 12rpx;
+  color: #b45309;
+  font-size: 23rpx;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.note {
+  margin-top: 12rpx;
+  color: #94a3b8;
+  font-size: 22rpx;
+}
+.actions {
+  display: flex;
+  gap: 16rpx;
+  justify-content: flex-end;
+  margin-top: 20rpx;
+}
+.detail,
+.add {
+  min-width: 160rpx;
+  min-height: 68rpx;
+  line-height: 68rpx;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+}
+.detail {
+  color: #147d96;
+  background: #eaf7fa;
+}
+.add {
+  color: #ffffff;
+  background: #147d96;
+}
+.added {
+  color: #047857;
+  background: #ecfdf5;
+}

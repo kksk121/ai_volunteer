@@ -1,0 +1,6 @@
+<view class="form-item">
+  <view class="label">{{label}}</view>
+  <view wx:if="{{hint}}" class="hint">{{hint}}</view>
+  <slot></slot>
+</view>
+

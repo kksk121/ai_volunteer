@@ -1,0 +1,27 @@
+.risk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+.sprint,
+.high_sprint {
+  color: #b45309;
+  background: #fff7ed;
+}
+.stable {
+  color: #147d96;
+  background: #e6f6fa;
+}
+.safe {
+  color: #047857;
+  background: #ecfdf5;
+}
+.not_recommended {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+

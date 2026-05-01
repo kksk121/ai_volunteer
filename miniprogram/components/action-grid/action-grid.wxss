@@ -1,0 +1,40 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+.entry {
+  min-height: 154rpx;
+  padding: 20rpx;
+  display: flex;
+  gap: 16rpx;
+  background: #ffffff;
+  border: 1rpx solid #e5edf3;
+  border-radius: 18rpx;
+}
+.icon {
+  width: 52rpx;
+  height: 52rpx;
+  line-height: 52rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  background: #eaf7fa;
+  color: #147d96;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+.text {
+  min-width: 0;
+}
+.name {
+  color: #1f2937;
+  font-size: 27rpx;
+  font-weight: 800;
+}
+.desc {
+  margin-top: 6rpx;
+  color: #64748b;
+  font-size: 22rpx;
+  line-height: 1.35;
+}
+

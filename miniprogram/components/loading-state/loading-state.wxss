@@ -1,0 +1,19 @@
+.loading {
+  padding: 72rpx 24rpx;
+  text-align: center;
+  color: #64748b;
+  font-size: 26rpx;
+}
+.spinner {
+  width: 44rpx;
+  height: 44rpx;
+  margin: 0 auto 18rpx;
+  border: 5rpx solid #d9e7ee;
+  border-top-color: #147d96;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+

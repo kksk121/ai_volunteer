@@ -1,0 +1,14 @@
+province,year,batch,subjectType,schoolCode,majorCode,majorGroupCode,majorName,planCount,subjectRequirement,tuition,duration,campus,remarks,sourceUrl
+guangdong,2025,本科批,物理类,S1001,M080901,200,计算机科学与技术,36,物理+化学,6850,4年,广州,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1001,M030101,200,法学,28,不限,6850,4年,广州,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1002,M080902,201,软件工程,42,物理+化学,6850,4年,深圳,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1002,M080717,201,人工智能,34,物理+化学,6850,4年,深圳,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1003,M040101,202,教育学,30,不限,6060,4年,广州,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1004,M080601,203,电气工程及其自动化,32,物理+化学,6850,4年,佛山,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1005,M100201,204,临床医学,24,物理+化学,7660,5年,广州,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1006,M020301,205,金融学,35,不限,6060,4年,惠州,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1007,M080901,206,计算机科学与技术,40,物理+化学,28000,4年,杭州,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1008,M080202,207,机械设计制造及其自动化,50,物理+化学,6850,4年,深圳,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1009,M050201,208,英语,26,不限,6060,4年,厦门,mock/sample,mock://sample
+guangdong,2025,本科批,物理类,S1010,M120203,209,会计学,30,不限,32000,4年,珠海,中外合作方向 mock/sample,mock://sample
+

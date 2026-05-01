@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "AI志愿助手",
+  "usingComponents": {
+    "action-grid": "../../components/action-grid/action-grid",
+    "stat-card": "../../components/stat-card/stat-card",
+    "step-card": "../../components/step-card/step-card",
+    "section-title": "../../components/section-title/section-title",
+    "disclaimer-box": "../../components/disclaimer-box/disclaimer-box"
+  }
+}
+

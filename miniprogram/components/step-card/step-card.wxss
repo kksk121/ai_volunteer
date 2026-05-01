@@ -1,0 +1,35 @@
+.step {
+  display: flex;
+  align-items: center;
+  min-height: 112rpx;
+  gap: 18rpx;
+}
+.num {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: #147d96;
+  font-size: 24rpx;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.body {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #e5edf3;
+}
+.name {
+  color: #1f2937;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+.desc {
+  margin-top: 6rpx;
+  color: #64748b;
+  font-size: 24rpx;
+}
+

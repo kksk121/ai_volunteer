@@ -1,0 +1,47 @@
+<view class="page">
+  <block wx:if="{{summary}}">
+    <view class="report-head">
+      <view class="title">测算报告摘要</view>
+      <view class="subtitle">预测结果仅供参考，不构成录取承诺。</view>
+    </view>
+
+    <view class="card score-card">
+      <view class="score-main">
+        <view>
+          <view class="label">分数</view>
+          <view class="score">{{summary.score}}</view>
+        </view>
+        <view>
+          <view class="label">位次</view>
+          <view class="rank">{{summary.rank || '-'}}</view>
+        </view>
+      </view>
+      <view class="line-info">本科批参考线：{{batchLine || '示例 442'}} 分 · 超线约 {{overLine}} 分</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">推荐结构</view>
+      <view class="strategy">{{summary.strategy}}</view>
+      <view class="count-grid">
+        <view><text class="num">{{counts.sprint}}</text><text>冲刺</text></view>
+        <view><text class="num">{{counts.stable}}</text><text>稳妥</text></view>
+        <view><text class="num">{{counts.safe}}</text><text>保底</text></view>
+        <view><text class="num">{{summary.totalCount}}</text><text>总推荐</text></view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">风险提示</view>
+      <view class="risk-item" wx:for="{{warnings}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="actions">
+      <button class="primary-btn" bindtap="viewRecommend">查看推荐院校</button>
+      <button class="secondary-btn" bindtap="adjust">调整偏好</button>
+      <button class="ghost-btn" bindtap="restart">重新测算</button>
+    </view>
+    <disclaimer-box />
+  </block>
+  <empty-state wx:else title="暂无测算报告" text="请先输入成绩并生成推荐方案" buttonText="开始测算" bind:action="restart" />
+</view>
+

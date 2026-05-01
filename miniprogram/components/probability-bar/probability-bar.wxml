@@ -1,0 +1,8 @@
+<view class="wrap">
+  <view class="top">
+    <text>参考概率</text>
+    <text class="value">{{value}}%</text>
+  </view>
+  <view class="bar"><view class="fill" style="width: {{value}}%;"></view></view>
+</view>
+

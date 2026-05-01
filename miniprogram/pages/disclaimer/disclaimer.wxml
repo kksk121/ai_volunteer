@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">免责声明</view>
+    <view class="text">本系统预测结果基于公开数据、历年录取情况和算法模型生成，仅供志愿填报参考，不构成录取承诺。最终录取结果以省级招生考试机构和高校公布为准。</view>
+  </view>
+  <view class="card">
+    <view class="card-title">隐私说明</view>
+    <view class="text">本 MVP 不采集身份证号、准考证号、真实姓名、手机号。分数、位次、省份和偏好只用于志愿推荐。用户不同意隐私说明也可以使用基础测算，但不会上传保存测算记录或参考方案。</view>
+  </view>
+  <view class="card">
+    <view class="card-title">数据说明</view>
+    <view class="text">当前项目包含 mock/sample 示例数据，不能作为真实官方数据使用。真实上线应使用省教育考试院、高校招生网、招生章程或合法授权数据源。</view>
+  </view>
+</view>
+

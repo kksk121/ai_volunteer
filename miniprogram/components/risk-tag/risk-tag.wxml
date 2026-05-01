@@ -1,0 +1,2 @@
+<view class="risk {{type}}">{{label}}</view>
+

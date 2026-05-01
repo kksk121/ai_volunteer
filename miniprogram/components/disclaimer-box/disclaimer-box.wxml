@@ -1,0 +1,5 @@
+<view class="box" bindtap="onTap">
+  <text>预测结果仅供参考，不构成录取承诺。</text>
+  <text class="link">查看详情</text>
+</view>
+

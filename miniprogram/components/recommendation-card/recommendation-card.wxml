@@ -1,0 +1,38 @@
+<view class="card">
+  <view class="head">
+    <view class="main">
+      <view class="school">{{item.schoolName || '学校名称待补充'}}</view>
+      <view class="major">{{item.majorName || '专业名称待补充'}} · {{item.city || '城市待补充'}}</view>
+    </view>
+    <view class="prob">
+      <view class="prob-num">{{item.probability || 0}}%</view>
+      <view class="prob-text">预测概率</view>
+    </view>
+  </view>
+
+  <view class="meta-line">
+    <risk-tag type="{{item.riskType}}" label="{{item.riskLabel}}" />
+    <text class="meta-pill">{{item.schoolLevel || '学校层级待补充'}}</text>
+    <text class="meta-pill">{{item.ownership || '办学性质待补充'}}</text>
+  </view>
+
+  <view class="rank-row">
+    <view>
+      <view class="num">{{rankText}}</view>
+      <view class="label">近三年最低位次</view>
+    </view>
+    <view>
+      <view class="num">{{item.planCount || 0}}人</view>
+      <view class="label">招生计划</view>
+    </view>
+  </view>
+
+  <view class="summary">{{item.reason || '暂无推荐理由，请补充历史录取数据后重新测算。'}}</view>
+  <view class="warning">{{item.riskWarning || '建议结合当年招生计划和高校章程综合判断。'}}</view>
+  <view class="note">预测结果仅供参考，不构成录取承诺。</view>
+
+  <view class="actions">
+    <button size="mini" class="detail" bindtap="onViewSchool">查看详情</button>
+    <button size="mini" class="add {{added ? 'added' : ''}}" bindtap="onAdd">{{added ? '已加入' : '加入方案'}}</button>
+  </view>
+</view>

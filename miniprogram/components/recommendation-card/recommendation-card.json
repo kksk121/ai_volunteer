@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "risk-tag": "../risk-tag/risk-tag",
+    "probability-bar": "../probability-bar/probability-bar"
+  }
+}

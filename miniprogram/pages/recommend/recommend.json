@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "推荐院校",
+  "usingComponents": {
+    "recommendation-card": "../../components/recommendation-card/recommendation-card",
+    "filter-bar": "../../components/filter-bar/filter-bar",
+    "loading-state": "../../components/loading-state/loading-state",
+    "empty-state": "../../components/empty-state/empty-state",
+    "disclaimer-box": "../../components/disclaimer-box/disclaimer-box"
+  }
+}
+

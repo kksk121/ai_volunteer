@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "学校详情",
+  "usingComponents": {
+    "loading-state": "../../components/loading-state/loading-state",
+    "empty-state": "../../components/empty-state/empty-state",
+    "disclaimer-box": "../../components/disclaimer-box/disclaimer-box"
+  }
+}
+

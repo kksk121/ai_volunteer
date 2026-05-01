@@ -1,0 +1,44 @@
+.search-card {
+  display: flex;
+  gap: 14rpx;
+  padding: 20rpx;
+}
+.search-card .input {
+  flex: 1;
+  min-width: 0;
+}
+.search-btn {
+  width: 150rpx;
+}
+.major-card {
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+  background: #ffffff;
+  border: 1rpx solid #e5edf3;
+  border-radius: 22rpx;
+}
+.name {
+  color: #123c52;
+  font-size: 31rpx;
+  font-weight: 900;
+}
+.meta {
+  margin-top: 8rpx;
+  color: #147d96;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+.desc {
+  margin-top: 12rpx;
+  color: #64748b;
+  font-size: 24rpx;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.retry {
+  margin-top: 18rpx;
+}
+

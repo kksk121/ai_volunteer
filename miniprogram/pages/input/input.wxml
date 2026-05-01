@@ -1,0 +1,53 @@
+<view class="page input-page">
+  <view class="intro">
+    <view class="title">填写成绩信息</view>
+    <view class="subtitle">有位次建议填写位次，预测会更准确。</view>
+  </view>
+
+  <view class="card">
+    <form-item label="高考年份">
+      <input class="input" type="number" value="{{form.year}}" data-key="year" bindinput="onInput" />
+    </form-item>
+
+    <form-item label="省份">
+      <picker range="{{provinceNames}}" bindchange="onProvince">
+        <view class="picker">{{provinceName}}</view>
+      </picker>
+    </form-item>
+
+    <form-item label="科类/选科">
+      <picker range="{{subjectTypes}}" bindchange="onSubject">
+        <view class="picker">{{form.subjectType || '请选择科类'}}</view>
+      </picker>
+    </form-item>
+
+    <form-item label="分数" hint="请输入 0-750 之间的分数">
+      <input class="score-input" type="number" value="{{form.score}}" data-key="score" bindinput="onInput" placeholder="例如 585" />
+    </form-item>
+
+    <form-item label="位次，可选" hint="已有省排名时建议填写">
+      <input class="input" type="number" value="{{form.rank}}" data-key="rank" bindinput="onInput" placeholder="不填则根据一分一段表估算" />
+    </form-item>
+
+    <form-item label="批次">
+      <picker range="{{batches}}" bindchange="onBatch">
+        <view class="picker">{{form.batch || '请选择批次'}}</view>
+      </picker>
+    </form-item>
+  </view>
+
+  <view class="card">
+    <view class="card-title">风险偏好</view>
+    <view class="risk-list">
+      <view class="risk-card {{form.riskPreference === item.value ? 'active' : ''}}" wx:for="{{riskOptions}}" wx:key="value" data-value="{{item.value}}" bindtap="onRisk">
+        <view class="risk-name">{{item.label}}</view>
+        <view class="risk-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="primary-btn" bindtap="next">下一步：设置偏好</button>
+  </view>
+</view>
+

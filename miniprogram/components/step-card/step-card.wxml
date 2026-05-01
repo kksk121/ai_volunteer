@@ -1,0 +1,8 @@
+<view class="step">
+  <view class="num">{{index}}</view>
+  <view class="body">
+    <view class="name">{{title}}</view>
+    <view class="desc">{{desc}}</view>
+  </view>
+</view>
+

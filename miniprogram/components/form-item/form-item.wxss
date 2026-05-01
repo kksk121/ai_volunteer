@@ -1,0 +1,14 @@
+.form-item {
+  margin-bottom: 26rpx;
+}
+.label {
+  color: #334155;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+.hint {
+  margin: 6rpx 0 12rpx;
+  color: #64748b;
+  font-size: 23rpx;
+}
+

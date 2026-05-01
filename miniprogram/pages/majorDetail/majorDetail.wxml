@@ -1,0 +1,25 @@
+<view class="page">
+  <loading-state wx:if="{{loading}}" text="正在加载专业详情" />
+  <view wx:elif="{{error}}" class="error-card">{{error}}</view>
+  <block wx:elif="{{major}}">
+    <view class="major-hero">
+      <view class="title">{{major.name}}</view>
+      <view class="subtitle">{{major.majorCode}} · {{major.category || '专业类待补充'}}</view>
+      <view class="meta-grid">
+        <view><text>{{major.discipline || '-'}}</text><text>学科门类</text></view>
+        <view><text>{{major.duration || '-'}}</text><text>学制</text></view>
+        <view><text>{{major.degree || '-'}}</text><text>授予学位</text></view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">专业简介</view>
+      <view class="desc">{{major.description || '暂无专业简介，正式上线需补充教育部专业目录和高校公开资料。'}}</view>
+    </view>
+
+    <view class="light-note">选科要求会随省份、专业组和招生年份变化，请以当年高校招生章程和省考试院公布信息为准。</view>
+    <disclaimer-box />
+  </block>
+  <empty-state wx:else title="暂无专业详情" text="请返回列表重新选择" />
+</view>
+

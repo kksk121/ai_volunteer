@@ -1,0 +1,35 @@
+.empty {
+  padding: 56rpx 28rpx;
+  text-align: center;
+  color: #64748b;
+  background: #ffffff;
+  border: 1rpx solid #e5edf3;
+  border-radius: 24rpx;
+}
+.icon {
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 50%;
+  background: #eaf7fa;
+  font-size: 44rpx;
+}
+.title {
+  color: #1f2937;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+.text {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 1.55;
+}
+.btn {
+  margin-top: 24rpx;
+  width: 320rpx;
+  color: #ffffff;
+  background: #147d96;
+  border-radius: 16rpx;
+}
+

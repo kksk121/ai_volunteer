@@ -1,0 +1,35 @@
+{
+  "name": "gaokao-ai-volunteer-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI志愿助手后端 API",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "node src/app.js",
+    "db:migrate": "node scripts/createSqliteSchema.js && prisma generate",
+    "db:seed": "node prisma/seed.js",
+    "import:score-segments": "node scripts/importCsv.js score-segments ../data/score_segments_guangdong_2025_physics.csv",
+    "import:batch-lines": "node scripts/importCsv.js batch-lines ../data/batch_lines_guangdong_2025.csv",
+    "import:schools": "node scripts/importCsv.js schools ../data/schools.csv",
+    "import:majors": "node scripts/importCsv.js majors ../data/majors.csv",
+    "import:history": "node scripts/importCsv.js history ../data/admission_history_guangdong_2022_2025.csv",
+    "import:plans": "node scripts/importCsv.js plans ../data/admission_plans_guangdong_2025.csv",
+    "test": "node --test src/tests/*.test.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "cors": "^2.8.5",
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.3"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  }
+}
