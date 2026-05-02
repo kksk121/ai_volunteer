@@ -1,2 +1,1 @@
-<view class="risk {{type}}">{{label}}</view>
-
+<view class="risk {{type || 'unknown'}}">{{label || '参考'}}</view>

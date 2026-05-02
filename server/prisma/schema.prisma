@@ -29,6 +29,7 @@ model ScoreSegment {
 
   @@unique([province, year, subjectType, score])
   @@index([province, year, subjectType])
+  @@index([province, year, subjectType, score])
 }
 
 model BatchLine {
@@ -99,6 +100,10 @@ model AdmissionHistory {
   subjectRequirement String?
   remarks            String?
   sourceUrl          String?
+  sourceType         String?
+  isUnranked         Boolean  @default(false)
+  excludeFromRecommendation Boolean @default(false)
+  excludeReason      String?
   createdAt          DateTime @default(now())
 
   school School @relation(fields: [schoolId], references: [id])
@@ -106,6 +111,10 @@ model AdmissionHistory {
 
   @@unique([province, year, batch, subjectType, schoolId, majorId, majorGroupCode])
   @@index([province, year, batch, subjectType])
+  @@index([province, batch, subjectType, schoolId, majorId])
+  @@index([province, year, batch, subjectType, minRank])
+  @@index([schoolId])
+  @@index([majorId])
 }
 
 model AdmissionPlan {
@@ -125,6 +134,7 @@ model AdmissionPlan {
   campus             String?
   remarks            String?
   sourceUrl          String?
+  sourceType         String?
   createdAt          DateTime @default(now())
 
   school School @relation(fields: [schoolId], references: [id])
@@ -132,6 +142,9 @@ model AdmissionPlan {
 
   @@unique([province, year, batch, subjectType, schoolId, majorId, majorGroupCode])
   @@index([province, year, batch, subjectType])
+  @@index([province, year, batch, subjectType, schoolId, majorId])
+  @@index([schoolId])
+  @@index([majorId])
 }
 
 model VolunteerScheme {

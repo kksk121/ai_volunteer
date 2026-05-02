@@ -16,7 +16,7 @@
           <view class="rank">{{summary.rank || '-'}}</view>
         </view>
       </view>
-      <view class="line-info">本科批参考线：{{batchLine || '示例 442'}} 分 · 超线约 {{overLine}} 分</view>
+      <view class="line-info">浙江 · 普通类第一段 · 2025 参考测算</view>
     </view>
 
     <view class="card">
@@ -44,4 +44,3 @@
   </block>
   <empty-state wx:else title="暂无测算报告" text="请先输入成绩并生成推荐方案" buttonText="开始测算" bind:action="restart" />
 </view>
-

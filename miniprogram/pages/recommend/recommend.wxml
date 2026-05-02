@@ -1,19 +1,28 @@
 <view class="page recommend-page">
   <view wx:if="{{summary}}" class="summary-card">
+    <view wx:if="{{domainBlocked}}" class="domain-card">
+      <view class="domain-title">本地后端请求被拦截</view>
+      <view class="domain-text">{{domainBlockedMessage}}</view>
+      <view class="domain-actions">
+        <button class="secondary-btn" bindtap="showDomainHelp">查看配置说明</button>
+        <button class="primary-btn" bindtap="reload">重新请求真实接口</button>
+      </view>
+    </view>
     <view class="summary-top">
       <view>
-        <view class="summary-title">{{displayInput.provinceName}} · {{displayInput.subjectType}} · {{summary.score}}分</view>
-        <view class="summary-desc">位次约 {{summary.rank || '-'}}，{{strategyShort}}</view>
+        <view class="summary-title">{{displayInput.provinceName}} · {{displayInput.year}} · {{displayInput.subjectType}} · {{displayInput.score}}分</view>
+        <view class="summary-desc">批次：{{displayInput.batch}} · 位次：{{displayInput.rank || summary.rank || '待估算'}} · {{strategyShort}}</view>
       </view>
-      <view class="data-pill">{{dataStatus}}</view>
+      <view class="data-pill">{{dataStatusTitle}}</view>
     </view>
     <view class="summary-bottom">
-      <view><text>{{summary.totalCount || 0}}</text><text>推荐数量</text></view>
+      <view><text>{{summary.totalCount || counts.all || 0}}</text><text>推荐数量</text></view>
       <view><text>{{counts.sprint}}</text><text>冲刺</text></view>
       <view><text>{{counts.stable}}</text><text>稳妥</text></view>
       <view><text>{{counts.safe}}</text><text>保底</text></view>
     </view>
-    <view class="sample-note">当前展示基于 mock/sample 演示数据，预测结果仅供参考。</view>
+    <view class="sample-note">{{dataStatusText}}</view>
+    <button class="secondary-btn refresh-btn" bindtap="clearRecommendationCache">重新请求真实接口</button>
   </view>
 
   <view class="tabs">
@@ -29,14 +38,14 @@
     </view>
   </view>
 
-  <loading-state wx:if="{{loading}}" text="正在生成推荐结果" />
+  <loading-state wx:if="{{loading}}" text="{{loadingText}}" />
 
   <view wx:elif="{{error}}" class="error-state">
-    <view class="error-icon">⚠️</view>
+    <view class="error-icon">!</view>
     <view class="error-title">加载失败</view>
     <view class="error-text">{{error}}</view>
     <button class="primary-btn" bindtap="reload">重新加载</button>
-    <button class="secondary-btn" bindtap="loadSample">使用示例条件查看</button>
+    <button class="secondary-btn" bindtap="loadSample">使用本地演示数据</button>
   </view>
 
   <block wx:elif="{{items.length}}">
@@ -51,13 +60,13 @@
 
   <empty-state
     wx:else
-    icon="🔍"
+    icon="空"
     title="当前条件暂无匹配结果"
-    text="建议放宽城市、专业或学校层级限制，或使用示例条件查看推荐。"
-    buttonText="使用示例条件查看"
-    bind:action="loadSample"
+    text="建议放宽城市、专业或学校层级限制，或重新请求真实接口。"
+    buttonText="重新请求真实接口"
+    bind:action="reload"
   />
 
+  <view class="bottom-note">预测结果仅供参考，不构成录取承诺。</view>
   <disclaimer-box />
 </view>
-

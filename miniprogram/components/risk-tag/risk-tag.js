@@ -1,6 +1,6 @@
 Component({
   properties: {
-    type: { type: String, value: 'stable' },
-    label: { type: String, value: '稳妥' }
+    type: { type: String, value: 'unknown' },
+    label: { type: String, value: '' }
   }
 });

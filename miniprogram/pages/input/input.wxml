@@ -1,7 +1,7 @@
 <view class="page input-page">
   <view class="intro">
     <view class="title">填写成绩信息</view>
-    <view class="subtitle">有位次建议填写位次，预测会更准确。</view>
+    <view class="subtitle">默认浙江普通类第一段；已有位次时可直接填写，未填写时会按一分一段表估算。</view>
   </view>
 
   <view class="card">
@@ -22,11 +22,11 @@
     </form-item>
 
     <form-item label="分数" hint="请输入 0-750 之间的分数">
-      <input class="score-input" type="number" value="{{form.score}}" data-key="score" bindinput="onInput" placeholder="例如 585" />
+      <input class="score-input" type="number" value="{{form.score}}" data-key="score" bindinput="onInput" placeholder="例如 670" />
     </form-item>
 
-    <form-item label="位次，可选" hint="已有省排名时建议填写">
-      <input class="input" type="number" value="{{form.rank}}" data-key="rank" bindinput="onInput" placeholder="不填则根据一分一段表估算" />
+    <form-item label="位次（可选）" hint="不填则根据浙江 2025 一分一段表估算">
+      <input class="input" type="number" value="{{form.rank}}" data-key="rank" bindinput="onInput" placeholder="例如 3718" />
     </form-item>
 
     <form-item label="批次">
@@ -50,4 +50,3 @@
     <button class="primary-btn" bindtap="next">下一步：设置偏好</button>
   </view>
 </view>
-

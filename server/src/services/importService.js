@@ -8,6 +8,12 @@ function toInt(value, fallback = 0) {
   return Number.parseInt(value, 10);
 }
 
+function toBool(value, fallback = false) {
+  if (value === undefined || value === null || value === '') return fallback;
+  if (typeof value === 'boolean') return value;
+  return ['true', '1', 'yes', '是'].includes(String(value).trim().toLowerCase());
+}
+
 function warnIfMissingSource(row, index) {
   if (!row.sourceUrl) logger.warn('sourceUrl 为空，演示数据允许导入', { row: index + 1 });
 }
@@ -166,7 +172,11 @@ async function importHistory(filePath) {
         tuition: toInt(row.tuition, null),
         subjectRequirement: row.subjectRequirement || null,
         remarks: row.remarks || null,
-        sourceUrl: row.sourceUrl || null
+        sourceUrl: row.sourceUrl || null,
+        sourceType: row.sourceType || null,
+        isUnranked: toBool(row.isUnranked),
+        excludeFromRecommendation: toBool(row.excludeFromRecommendation),
+        excludeReason: row.excludeReason || null
       },
       create: {
         province: row.province,
@@ -186,7 +196,11 @@ async function importHistory(filePath) {
         tuition: toInt(row.tuition, null),
         subjectRequirement: row.subjectRequirement || null,
         remarks: row.remarks || null,
-        sourceUrl: row.sourceUrl || null
+        sourceUrl: row.sourceUrl || null,
+        sourceType: row.sourceType || null,
+        isUnranked: toBool(row.isUnranked),
+        excludeFromRecommendation: toBool(row.excludeFromRecommendation),
+        excludeReason: row.excludeReason || null
       }
     });
   }
@@ -219,7 +233,8 @@ async function importPlans(filePath) {
         duration: row.duration || null,
         campus: row.campus || null,
         remarks: row.remarks || null,
-        sourceUrl: row.sourceUrl || null
+        sourceUrl: row.sourceUrl || null,
+        sourceType: row.sourceType || null
       },
       create: {
         province: row.province,
@@ -236,7 +251,8 @@ async function importPlans(filePath) {
         duration: row.duration || null,
         campus: row.campus || null,
         remarks: row.remarks || null,
-        sourceUrl: row.sourceUrl || null
+        sourceUrl: row.sourceUrl || null,
+        sourceType: row.sourceType || null
       }
     });
   }
@@ -269,4 +285,3 @@ module.exports = {
   importHistory,
   importPlans
 };
-

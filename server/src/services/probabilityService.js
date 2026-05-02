@@ -1,6 +1,17 @@
-const HOT_MAJOR_WORDS = ['计算机', '软件', '人工智能', '临床医学', '电气', '法学'];
+const HOT_MAJOR_WORDS = [
+  '计算机',
+  '软件',
+  '人工智能',
+  '数据科学',
+  '电子信息',
+  '电气',
+  '临床医学',
+  '口腔医学',
+  '法学',
+  '金融'
+];
 
-function clamp(value, min = 1, max = 99) {
+function clamp(value, min = 1, max = 98) {
   return Math.max(min, Math.min(max, Math.round(value)));
 }
 
@@ -10,8 +21,16 @@ function average(nums) {
   return Math.round(valid.reduce((sum, n) => sum + n, 0) / valid.length);
 }
 
+function stdDev(nums) {
+  const valid = nums.filter((n) => Number.isFinite(n));
+  if (valid.length < 2) return 0;
+  const avg = valid.reduce((sum, n) => sum + n, 0) / valid.length;
+  const variance = valid.reduce((sum, n) => sum + ((n - avg) ** 2), 0) / valid.length;
+  return Math.round(Math.sqrt(variance));
+}
+
 function isHotMajor(majorName = '') {
-  return HOT_MAJOR_WORDS.some((word) => majorName.includes(word));
+  return HOT_MAJOR_WORDS.some((word) => String(majorName || '').includes(word));
 }
 
 function isCooperation(plan = {}) {
@@ -20,6 +39,7 @@ function isCooperation(plan = {}) {
 
 function subjectMatches(requirement, subjectType) {
   if (!requirement || requirement === '不限') return true;
+  if (subjectType.includes('普通类')) return true;
   if (subjectType.includes('物理') && requirement.includes('物理')) return true;
   if (subjectType.includes('历史') && requirement.includes('历史')) return true;
   if (subjectType.includes('理科') && (requirement.includes('物理') || requirement.includes('理科'))) return true;
@@ -28,33 +48,36 @@ function subjectMatches(requirement, subjectType) {
 }
 
 function baseProbability(rankDiff) {
-  if (rankDiff > 8000) return 90;
-  if (rankDiff >= 5000) return 85;
-  if (rankDiff >= 2000) return 75;
-  if (rankDiff >= -2000) return 60;
-  if (rankDiff >= -5000) return 45;
-  if (rankDiff >= -10000) return 30;
-  return 15;
+  if (rankDiff >= 30000) return 94;
+  if (rankDiff >= 20000) return 91;
+  if (rankDiff >= 12000) return 88;
+  if (rankDiff >= 8000) return 84;
+  if (rankDiff >= 4000) return 78;
+  if (rankDiff >= 1000) return 70;
+  if (rankDiff >= -1000) return 60;
+  if (rankDiff >= -4000) return 50;
+  if (rankDiff >= -8000) return 42;
+  return 30;
 }
 
-function calculateVolatilityPenalty(minRanks) {
-  if (minRanks.length < 2) return 0;
-  const avg = average(minRanks);
-  const maxDiff = Math.max(...minRanks.map((rank) => Math.abs(rank - avg)));
-  if (maxDiff > 8000) return -10;
-  if (maxDiff > 4000) return -5;
+function calculateVolatilityPenalty(rankStdDev) {
+  if (rankStdDev > 20000) return -8;
+  if (rankStdDev > 12000) return -6;
+  if (rankStdDev > 8000) return -4;
+  if (rankStdDev > 4000) return -3;
   return 0;
 }
 
-function calculatePlanAdjustment(historyPlanCounts, currentPlanCount) {
-  if (!historyPlanCounts.length || !Number.isFinite(currentPlanCount)) return 0;
-  const avgPlan = average(historyPlanCounts);
-  if (avgPlan <= 0) return 0;
-  const changeRate = (currentPlanCount - avgPlan) / avgPlan;
-  if (changeRate >= 0.3) return 8;
-  if (changeRate >= 0.1) return 3;
-  if (changeRate <= -0.3) return -8;
-  if (changeRate <= -0.1) return -3;
+function calculateCoveragePenalty(yearsCovered) {
+  if (yearsCovered <= 1) return -8;
+  if (yearsCovered === 2) return -4;
+  return 0;
+}
+
+function calculatePlanAdjustment(currentPlanCount) {
+  if (!Number.isFinite(currentPlanCount)) return 0;
+  if (currentPlanCount <= 2) return -5;
+  if (currentPlanCount >= 20) return 2;
   return 0;
 }
 
@@ -83,35 +106,42 @@ function calculateAdmissionProbability(input, history, plan, school, major) {
   });
   if (excludedReason) return { excluded: true, excludedReason };
 
-  const minRanks = history.map((row) => row.minRank).filter(Boolean);
+  const minRanks = history.map((row) => row.minRank).filter((rank) => Number.isFinite(rank) && rank > 0);
   if (!minRanks.length) return { excluded: true, excludedReason: '缺少近年录取位次数据' };
 
+  const distinctYears = new Set(history.map((row) => row.year).filter(Boolean)).size;
+  const yearsCovered = distinctYears || Math.min(history.length, 3);
   const avgMinRank = average(minRanks);
+  const rankStdDev = stdDev(minRanks);
   const rankDiff = avgMinRank - input.rank;
-  const historyPlanCounts = history.map((row) => row.planCount).filter((n) => Number.isFinite(n));
   const preferences = input.preferences || {};
+  const majorName = major.name || plan.majorName || '';
   const adjustments = [];
   let probability = baseProbability(rankDiff);
 
-  const volatilityPenalty = calculateVolatilityPenalty(minRanks);
+  const volatilityPenalty = calculateVolatilityPenalty(rankStdDev);
   if (volatilityPenalty) adjustments.push({ type: 'volatility', value: volatilityPenalty });
   probability += volatilityPenalty;
 
-  const planAdjustment = calculatePlanAdjustment(historyPlanCounts, plan.planCount);
-  if (planAdjustment) adjustments.push({ type: 'plan', value: planAdjustment });
+  const coveragePenalty = calculateCoveragePenalty(yearsCovered);
+  if (coveragePenalty) adjustments.push({ type: 'historyCoverage', value: coveragePenalty });
+  probability += coveragePenalty;
+
+  const planAdjustment = calculatePlanAdjustment(plan.planCount);
+  if (planAdjustment) adjustments.push({ type: 'planCount', value: planAdjustment });
   probability += planAdjustment;
 
-  if (isHotMajor(major.name || plan.majorName)) {
+  if (isHotMajor(majorName)) {
     probability -= 5;
     adjustments.push({ type: 'hotMajor', value: -5 });
   }
   if ((preferences.cities || []).includes(school.city)) {
-    probability += 3;
-    adjustments.push({ type: 'cityPreference', value: 3 });
+    probability += 2;
+    adjustments.push({ type: 'cityPreference', value: 2 });
   }
-  if ((preferences.majorKeywords || []).some((word) => major.name.includes(word) || plan.majorName.includes(word))) {
-    probability += 5;
-    adjustments.push({ type: 'majorPreference', value: 5 });
+  if ((preferences.majorKeywords || []).some((word) => majorName.includes(word) || plan.majorName.includes(word))) {
+    probability += 3;
+    adjustments.push({ type: 'majorPreference', value: 3 });
   }
   if ((preferences.schoolLevels || []).length && !preferences.schoolLevels.includes(school.level)) {
     probability -= 3;
@@ -124,10 +154,12 @@ function calculateAdmissionProbability(input, history, plan, school, major) {
     rankDiff,
     rankAdvantage: rankDiff,
     minRanks,
-    historyPlanCounts,
+    yearsCovered,
+    rankStdDev,
+    historyPlanCounts: history.map((row) => row.planCount).filter((n) => Number.isFinite(n)),
     adjustments,
-    isHotMajor: isHotMajor(major.name || plan.majorName),
-    planChange: calculatePlanAdjustment(historyPlanCounts, plan.planCount)
+    isHotMajor: isHotMajor(majorName),
+    planChange: planAdjustment
   };
 }
 
@@ -147,4 +179,3 @@ module.exports = {
   isHotMajor,
   average
 };
-

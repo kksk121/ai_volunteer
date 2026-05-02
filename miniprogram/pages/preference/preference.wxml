@@ -1,14 +1,14 @@
 <view class="page pref-page">
   <view class="intro">
     <view class="title">设置填报偏好</view>
-    <view class="subtitle">偏好用于筛选推荐，不会替代招生章程和官方计划。</view>
+    <view class="subtitle">偏好用于筛选推荐，不替代招生章程、当年计划和个人判断。</view>
   </view>
 
   <view wx:if="{{error}}" class="error-card">
     <view>{{error}}</view>
     <button class="secondary-btn retry" bindtap="submit">重试</button>
   </view>
-  <loading-state wx:if="{{loading}}" text="正在生成推荐方案" />
+  <loading-state wx:if="{{loading}}" text="正在基于浙江历史数据生成参考方案，可能需要数秒..." />
 
   <view wx:if="{{!loading}}" class="card">
     <view class="block-title">城市偏好</view>
@@ -36,7 +36,7 @@
   <view wx:if="{{!loading}}" class="card">
     <view class="block-title">限制条件</view>
     <view class="switch-row">
-      <view><view class="switch-title">只看公办</view><view class="switch-desc">优先排除民办院校</view></view>
+      <view><view class="switch-title">只看公办</view><view class="switch-desc">开启后会优先过滤民办院校</view></view>
       <switch checked="{{form.publicOnly}}" data-key="publicOnly" bindchange="onSwitch" color="#147D96" />
     </view>
     <view class="switch-row">
@@ -53,7 +53,7 @@
     </view>
     <view class="tuition">
       <text>学费上限</text>
-      <input class="input" type="number" value="{{form.maxTuition}}" data-key="maxTuition" bindinput="onInput" />
+      <input class="input" type="number" value="{{form.maxTuition}}" data-key="maxTuition" bindinput="onInput" placeholder="不限制" />
     </view>
   </view>
 
@@ -61,4 +61,3 @@
     <button class="primary-btn" bindtap="submit">生成推荐方案</button>
   </view>
 </view>
-

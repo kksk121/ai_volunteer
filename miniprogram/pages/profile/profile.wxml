@@ -14,12 +14,14 @@
   <view class="card">
     <view class="card-title">最近测算</view>
     <block wx:if="{{latestInput}}">
-      <view class="analysis-line">{{latestInput.provinceName || latestInput.province || '广东'}} · {{latestInput.subjectType}} · {{latestInput.score}} 分</view>
-      <view class="analysis-sub">位次：{{latestInput.rank || (latestSummary.rank || '待估算')}} · 风险偏好：{{riskLabel}}</view>
+      <view class="analysis-line">{{latestInput.provinceName || latestInput.province || '浙江'}} · {{latestInput.year || 2025}} · {{latestInput.subjectType || '普通类'}} · {{latestInput.score}} 分</view>
+      <view class="analysis-sub">位次：{{latestInput.rank || latestSummary.rank || '待估算'}} · 批次：{{latestInput.batch || '普通类第一段'}}</view>
+      <view class="analysis-sub">风险偏好：{{riskLabel}}</view>
+      <view class="analysis-sub">数据状态：{{dataStatusText || '浙江 2022-2024 官方历史投档数据 + 2025 派生招生计划'}}</view>
       <button class="secondary-btn card-btn" bindtap="goRecommend">继续查看推荐</button>
     </block>
     <block wx:else>
-      <view class="empty-mini">暂无测算记录</view>
+      <view class="empty-mini">暂无测算记录，默认使用浙江 2025 普通类 670 分。</view>
       <button class="primary-btn card-btn" bindtap="goInput">去测一测</button>
     </block>
   </view>
@@ -37,15 +39,14 @@
     </block>
     <block wx:else>
       <view class="empty-mini">还没有保存参考方案</view>
-      <button class="primary-btn card-btn" bindtap="goRecommend">去添加志愿</button>
+      <button class="primary-btn card-btn" bindtap="goRecommend">查看推荐并添加</button>
     </block>
   </view>
 
   <view class="card menu-card">
-    <view class="menu" bindtap="goSchool"><text>数据说明</text><text>mock/sample</text></view>
+    <view class="menu" bindtap="goSchool"><text>数据说明</text><text>浙江真实数据</text></view>
     <view class="menu" bindtap="goDisclaimer"><text>隐私政策</text><text>查看</text></view>
     <view class="menu" bindtap="goDisclaimer"><text>免责声明</text><text>查看</text></view>
     <view class="menu danger" bindtap="clearLocal"><text>清除本地数据</text><text>清除</text></view>
   </view>
 </view>
-

@@ -23,7 +23,7 @@ const recommendationSchema = z.object({
     publicOnly: z.boolean().optional().default(false),
     acceptPrivate: z.boolean().optional().default(true),
     acceptCooperation: z.boolean().optional().default(true),
-    maxTuition: z.coerce.number().int().positive().optional(),
+    maxTuition: z.coerce.number().int().positive().nullable().optional(),
     obeyAdjustment: z.boolean().optional().default(true),
     blockedRegions: z.array(z.string()).optional().default([]),
     blockedMajorKeywords: z.array(z.string()).optional().default([])
@@ -59,4 +59,3 @@ module.exports = {
   recommendationSchema,
   schemeSchema
 };
-

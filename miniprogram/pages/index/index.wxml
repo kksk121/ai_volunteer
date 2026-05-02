@@ -3,16 +3,16 @@
     <view class="hero-copy">
       <view class="eyebrow">高考志愿辅助决策</view>
       <view class="hero-title">AI志愿助手</view>
-      <view class="hero-desc">输入分数、省份和选科，生成冲稳保参考方案。</view>
+      <view class="hero-desc">输入浙江分数，基于历史投档位次和派生招生计划生成参考方案。</view>
       <view class="trust-row">
         <text>位次分析</text>
-        <text>概率预测</text>
+        <text>预测概率</text>
         <text>风险提示</text>
       </view>
-      <view class="flow-strip">输入成绩 → 设置偏好 → 生成方案</view>
+      <view class="flow-strip">输入成绩 → 生成推荐 → 加入参考方案</view>
       <view class="hero-actions">
         <button class="primary-btn hero-btn" bindtap="start">开始智能测算</button>
-        <button class="secondary-btn hero-btn" loading="{{sampleLoading}}" bindtap="viewSample">查看示例方案</button>
+        <button class="secondary-btn hero-btn" loading="{{sampleLoading}}" bindtap="viewSample">查看浙江示例</button>
       </view>
     </view>
   </view>
@@ -21,9 +21,9 @@
     <view class="quick-head">
       <view>
         <view class="card-title">快速测一测</view>
-        <view class="card-desc">输入一个分数，直接查看参考推荐。</view>
+        <view class="card-desc">默认浙江普通类第一段，输入分数后直接生成参考推荐。</view>
       </view>
-      <view class="quick-badge">MVP 演示</view>
+      <view class="quick-badge">浙江真实数据</view>
     </view>
     <view class="quick-grid">
       <view class="quick-field">
@@ -40,7 +40,7 @@
       </view>
       <view class="quick-field score-field">
         <text>分数</text>
-        <input class="score-input" type="number" placeholder="例如 585" value="{{quick.score}}" bindinput="onScore" />
+        <input class="score-input" type="number" placeholder="例如 670" value="{{quick.score}}" bindinput="onScore" />
       </view>
     </view>
     <button class="primary-btn analyze-btn" loading="{{quickLoading}}" bindtap="quickAnalyze">立即生成参考方案</button>
@@ -49,23 +49,22 @@
   <section-title title="常用入口" desc="按当前阶段选择下一步" />
   <action-grid items="{{actions}}" bind:select="onActionSelect" />
 
-  <view class="coverage-note">当前为 MVP 演示数据，已内置广东物理类 mock/sample 数据。</view>
+  <view class="coverage-note">当前演示已接入浙江真实历史数据，2025 招生计划为派生数据。</view>
 
-  <section-title title="数据能力" desc="当前为 mock/sample 演示数据" />
+  <section-title title="数据能力" desc="浙江 2022-2024 官方历史投档数据 + 2025 派生招生计划" />
   <view class="stats">
-    <stat-card value="广东" label="示例省份" desc="物理类 mock/sample" />
-    <stat-card value="近3年" label="录取数据" desc="用于位次趋势参考" />
-    <stat-card value="冲稳保" label="方案分层" desc="展示风险结构" />
+    <stat-card value="浙江" label="默认省份" desc="普通类第一段" />
+    <stat-card value="3 年" label="历史数据" desc="2022-2024 投档位次" />
+    <stat-card value="2025" label="计划数据" desc="派生招生计划" />
   </view>
 
   <view class="compact-steps">
     <view><text>1</text>输入成绩</view>
-    <view><text>2</text>设置偏好</view>
-    <view><text>3</text>生成方案</view>
+    <view><text>2</text>生成推荐</view>
+    <view><text>3</text>加入方案</view>
   </view>
 
   <view class="safe-bottom">
     <disclaimer-box />
   </view>
 </view>
-

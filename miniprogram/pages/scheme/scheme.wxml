@@ -1,4 +1,9 @@
 <view class="page">
+  <view class="card">
+    <view class="card-title">{{headerText}}</view>
+    <view class="scheme-total">当前方案基于历史数据和算法模型生成，仅供参考。</view>
+  </view>
+
   <block wx:if="{{items.length}}">
     <view class="card">
       <view class="card-title">参考方案风险摘要</view>
@@ -19,7 +24,9 @@
             <view class="school">{{item.schoolName}}</view>
             <risk-tag type="{{item.riskType}}" label="{{item.riskLabel}}" />
           </view>
-          <view class="major">{{item.majorName}} · {{item.city}} · 预测概率 {{item.probability}}%</view>
+          <view class="major">{{item.majorName}} · 城市：{{item.city}} · 预测概率 {{item.probability}}%</view>
+          <view class="major">近三年位次：{{item.minRanksText}} · 平均位次：{{item.avgMinRank}} · 计划：{{item.planCount}}人</view>
+          <view class="major">数据状态：{{item.dataStatus}}</view>
           <view class="ops">
             <text data-index="{{index}}" bindtap="moveUp">上移</text>
             <text data-index="{{index}}" bindtap="moveDown">下移</text>
@@ -39,21 +46,20 @@
 
   <block wx:else>
     <view class="empty-card">
-      <view class="empty-icon">📋</view>
+      <view class="empty-icon">空</view>
       <view class="empty-title">还没有添加志愿</view>
-      <view class="empty-desc">去推荐页选择适合你的学校和专业，组成冲稳保参考方案。</view>
+      <view class="empty-desc">去推荐页选择学校和专业，组成冲刺、稳妥、保底参考方案。</view>
       <button class="primary-btn" bindtap="goRecommend">去添加志愿</button>
-      <button class="secondary-btn" bindtap="viewSample">查看示例推荐</button>
+      <button class="secondary-btn" bindtap="viewSample">查看浙江演示推荐</button>
     </view>
 
     <view class="card">
       <view class="card-title">如何组成参考方案</view>
       <view class="guide-item"><text class="tag-s">冲刺</text><text>少量选择，有机会但波动较大。</text></view>
       <view class="guide-item"><text class="tag-m">稳妥</text><text>重点配置，匹配度较高。</text></view>
-      <view class="guide-item"><text class="tag-b">保底</text><text>必须保留，降低滑档风险。</text></view>
+      <view class="guide-item"><text class="tag-b">保底</text><text>保留风险较低选项，降低滑档风险。</text></view>
     </view>
   </block>
 
   <disclaimer-box />
 </view>
-

@@ -23,6 +23,7 @@ const statements = [
     UNIQUE(province, year, subjectType, score)
   )`,
   `CREATE INDEX IF NOT EXISTS ScoreSegment_province_year_subjectType_idx ON ScoreSegment(province, year, subjectType)`,
+  `CREATE INDEX IF NOT EXISTS ScoreSegment_province_year_subjectType_score_idx ON ScoreSegment(province, year, subjectType, score)`,
   `CREATE TABLE IF NOT EXISTS BatchLine (
     id TEXT PRIMARY KEY NOT NULL,
     province TEXT NOT NULL,
@@ -81,12 +82,20 @@ const statements = [
     subjectRequirement TEXT,
     remarks TEXT,
     sourceUrl TEXT,
+    sourceType TEXT,
+    isUnranked BOOLEAN NOT NULL DEFAULT false,
+    excludeFromRecommendation BOOLEAN NOT NULL DEFAULT false,
+    excludeReason TEXT,
     createdAt DATETIME NOT NULL,
     FOREIGN KEY (schoolId) REFERENCES School(id) ON DELETE RESTRICT ON UPDATE CASCADE,
     FOREIGN KEY (majorId) REFERENCES Major(id) ON DELETE RESTRICT ON UPDATE CASCADE,
     UNIQUE(province, year, batch, subjectType, schoolId, majorId, majorGroupCode)
   )`,
   `CREATE INDEX IF NOT EXISTS AdmissionHistory_province_year_batch_subjectType_idx ON AdmissionHistory(province, year, batch, subjectType)`,
+  `CREATE INDEX IF NOT EXISTS AdmissionHistory_province_batch_subjectType_schoolId_majorId_idx ON AdmissionHistory(province, batch, subjectType, schoolId, majorId)`,
+  `CREATE INDEX IF NOT EXISTS AdmissionHistory_province_year_batch_subjectType_minRank_idx ON AdmissionHistory(province, year, batch, subjectType, minRank)`,
+  `CREATE INDEX IF NOT EXISTS AdmissionHistory_schoolId_idx ON AdmissionHistory(schoolId)`,
+  `CREATE INDEX IF NOT EXISTS AdmissionHistory_majorId_idx ON AdmissionHistory(majorId)`,
   `CREATE TABLE IF NOT EXISTS AdmissionPlan (
     id TEXT PRIMARY KEY NOT NULL,
     province TEXT NOT NULL,
@@ -104,12 +113,16 @@ const statements = [
     campus TEXT,
     remarks TEXT,
     sourceUrl TEXT,
+    sourceType TEXT,
     createdAt DATETIME NOT NULL,
     FOREIGN KEY (schoolId) REFERENCES School(id) ON DELETE RESTRICT ON UPDATE CASCADE,
     FOREIGN KEY (majorId) REFERENCES Major(id) ON DELETE RESTRICT ON UPDATE CASCADE,
     UNIQUE(province, year, batch, subjectType, schoolId, majorId, majorGroupCode)
   )`,
   `CREATE INDEX IF NOT EXISTS AdmissionPlan_province_year_batch_subjectType_idx ON AdmissionPlan(province, year, batch, subjectType)`,
+  `CREATE INDEX IF NOT EXISTS AdmissionPlan_province_year_batch_subjectType_schoolId_majorId_idx ON AdmissionPlan(province, year, batch, subjectType, schoolId, majorId)`,
+  `CREATE INDEX IF NOT EXISTS AdmissionPlan_schoolId_idx ON AdmissionPlan(schoolId)`,
+  `CREATE INDEX IF NOT EXISTS AdmissionPlan_majorId_idx ON AdmissionPlan(majorId)`,
   `CREATE TABLE IF NOT EXISTS VolunteerScheme (
     id TEXT PRIMARY KEY NOT NULL,
     userId TEXT NOT NULL,
@@ -138,9 +151,24 @@ const statements = [
   )`
 ];
 
+const alterStatements = [
+  `ALTER TABLE AdmissionHistory ADD COLUMN sourceType TEXT`,
+  `ALTER TABLE AdmissionHistory ADD COLUMN isUnranked BOOLEAN NOT NULL DEFAULT false`,
+  `ALTER TABLE AdmissionHistory ADD COLUMN excludeFromRecommendation BOOLEAN NOT NULL DEFAULT false`,
+  `ALTER TABLE AdmissionHistory ADD COLUMN excludeReason TEXT`,
+  `ALTER TABLE AdmissionPlan ADD COLUMN sourceType TEXT`
+];
+
 async function main() {
   for (const statement of statements) {
     await prisma.$executeRawUnsafe(statement);
+  }
+  for (const statement of alterStatements) {
+    try {
+      await prisma.$executeRawUnsafe(statement);
+    } catch (error) {
+      if (!String(error.message || '').includes('duplicate column name')) throw error;
+    }
   }
   console.log('SQLite schema is ready.');
 }
@@ -153,4 +181,3 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
-

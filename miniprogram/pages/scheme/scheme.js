@@ -1,15 +1,35 @@
 const storage = require('../../utils/storage');
 const { request } = require('../../utils/request');
 const {
+  DEFAULT_ANALYSIS_INPUT,
+  DEFAULT_PREFERENCES
+} = require('../../constants/demoConfig');
+const {
   demoAnalysisInput,
   demoPreferences,
   demoRecommendations
 } = require('../../services/fallbackData');
+const { normalizeRecommendationItem } = require('../../utils/recommendationFormat');
 
 const { KEYS } = storage;
 
+function show(value, fallback = '待补充') {
+  return value === undefined || value === null || value === '' ? fallback : value;
+}
+
 function itemKey(item) {
   return `${item.schoolId || ''}_${item.majorId || ''}_${item.majorGroupCode || ''}`;
+}
+
+function normalizeItem(item = {}) {
+  const normalized = normalizeRecommendationItem(item);
+  const minRanks = normalized.minRanks;
+  return {
+    ...normalized,
+    key: item.key || itemKey(item),
+    minRanks,
+    minRanksText: minRanks.length ? minRanks.join(' / ') : '待补充'
+  };
 }
 
 function count(items) {
@@ -24,8 +44,8 @@ function warnings(items) {
   const c = count(items);
   const list = [];
   if (c.safe === 0) list.push('当前保底志愿偏少，建议增加风险较低的学校或专业。');
-  if (items.length && c.sprint / items.length > 0.45) list.push('冲刺志愿比例偏高，建议增加稳妥和保底志愿。');
-  if (!list.length) list.push('当前参考方案结构相对均衡，仍需结合官方招生计划判断。');
+  if (items.length && c.sprint / items.length > 0.45) list.push('冲刺志愿比例偏高，建议增加相对稳妥和保底志愿。');
+  if (!list.length) list.push('当前参考方案结构相对均衡，仍需结合招生章程和当年计划辅助判断。');
   return list;
 }
 
@@ -33,7 +53,8 @@ Page({
   data: {
     items: [],
     counts: { sprint: 0, stable: 0, safe: 0 },
-    warnings: []
+    warnings: [],
+    headerText: '浙江 · 普通类 · 2025 参考方案'
   },
   onLoad() {
     this.refresh();
@@ -43,8 +64,15 @@ Page({
   },
   refresh() {
     try {
-      const items = storage.get(KEYS.volunteerSchemeItems, []).map((item) => ({ ...item, key: itemKey(item) }));
-      this.setData({ items, counts: count(items), warnings: warnings(items) });
+      const cachedInput = storage.get(KEYS.latestAnalysisInput, DEFAULT_ANALYSIS_INPUT);
+      const input = cachedInput.province === '浙江' || cachedInput.provinceName === '浙江' ? cachedInput : DEFAULT_ANALYSIS_INPUT;
+      const items = storage.get(KEYS.volunteerSchemeItems, []).map(normalizeItem);
+      this.setData({
+        items,
+        counts: count(items),
+        warnings: warnings(items),
+        headerText: `${input.provinceName || input.province || '浙江'} · ${input.subjectType || '普通类'} · ${input.year || 2025} 参考方案`
+      });
     } catch (e) {
       this.setData({ items: [], counts: { sprint: 0, stable: 0, safe: 0 }, warnings: [] });
     }
@@ -105,10 +133,11 @@ Page({
       method: 'POST',
       data: {
         userId: 'anonymous_or_openid',
-        title: '我的参考志愿方案',
+        title: '我的浙江参考方案',
         ...input,
         items: this.data.items
-      }
+      },
+      timeout: 30000
     })
       .then(() => wx.showToast({ title: '已保存', icon: 'success' }))
       .catch(() => wx.showToast({ title: '已保存到本地设备', icon: 'success' }));
@@ -122,17 +151,8 @@ Page({
   viewSample() {
     storage.set(KEYS.latestAnalysisInput, demoAnalysisInput);
     storage.set(KEYS.recentInput, demoAnalysisInput);
-    storage.set(KEYS.userPreferences, demoPreferences);
-    request({ url: '/recommendations', method: 'POST', data: { ...demoAnalysisInput, preferences: demoPreferences }, loading: false })
-      .then((data) => {
-        storage.set(KEYS.latestRecommendations, data);
-        wx.switchTab({ url: '/pages/recommend/recommend' });
-      })
-      .catch(() => {
-        storage.set(KEYS.latestRecommendations, demoRecommendations);
-        wx.showToast({ title: '当前使用演示数据', icon: 'none' });
-        wx.switchTab({ url: '/pages/recommend/recommend' });
-      });
+    storage.set(KEYS.userPreferences, { ...DEFAULT_PREFERENCES, ...demoPreferences });
+    storage.set(KEYS.latestRecommendations, { ...demoRecommendations, fetchedAt: Date.now() });
+    wx.switchTab({ url: '/pages/recommend/recommend' });
   }
 });
-
