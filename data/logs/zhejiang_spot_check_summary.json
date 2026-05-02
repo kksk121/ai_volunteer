@@ -1,0 +1,53 @@
+{
+  "2022": {
+    "total": 200,
+    "blankSchoolName": 0,
+    "blankMajorName": 0,
+    "sampleTypes": {
+      "high_rank": 50,
+      "middle_rank": 50,
+      "low_rank": 50,
+      "rank_volatility": 50
+    }
+  },
+  "2023": {
+    "total": 200,
+    "blankSchoolName": 0,
+    "blankMajorName": 0,
+    "sampleTypes": {
+      "high_rank": 50,
+      "middle_rank": 50,
+      "low_rank": 50,
+      "rank_volatility": 50
+    }
+  },
+  "2024": {
+    "total": 200,
+    "blankSchoolName": 0,
+    "blankMajorName": 0,
+    "sampleTypes": {
+      "high_rank": 50,
+      "middle_rank": 50,
+      "low_rank": 50,
+      "rank_volatility": 50
+    }
+  },
+  "2025": {
+    "total": 200,
+    "blankSchoolName": 0,
+    "blankMajorName": 0,
+    "sampleTypes": {
+      "high_rank": 50,
+      "middle_rank": 50,
+      "low_rank": 50,
+      "rank_volatility": 50
+    }
+  },
+  "manualReview": {
+    "total": 800,
+    "critical": 0,
+    "high": 0,
+    "medium": 200,
+    "normal": 600
+  }
+}
